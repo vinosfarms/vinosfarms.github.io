@@ -288,3 +288,63 @@ nav { row-gap: .4rem; }
   .awards h2, .award-controls { margin: 0; }
   .awards-grid { grid-column: 1 / -1; min-width: 0; }
 }
+
+/* Contact cards share rows so even wrapped emails align on tablets. */
+.contacts .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.contacts article {
+  min-width: 0;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: .35rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #eef1e8;
+  border-top: 3px solid #bc975a;
+  border-radius: 0 0 1rem 1rem;
+}
+.contacts .eyebrow { margin: 0; }
+.contacts h3 { font: normal 1.7rem/1.15 Georgia, serif; margin: .25rem 0 .65rem; text-wrap: balance; }
+.contacts dl {
+  display: grid;
+  grid-row: span 2;
+  grid-template: subgrid / max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem .8rem;
+  margin: 0;
+}
+.contacts dt { font-weight: 600; }
+.contacts dd { min-width: 0; margin: 0; }
+.contacts dd a { display: block; min-height: 44px; align-content: center; color: inherit; text-decoration: none; }
+.contacts a[href^="mailto:"] { overflow-wrap: anywhere; word-break: normal; }
+.contacts a[href^="tel:"] { white-space: nowrap; }
+.contacts dd a:hover, .contacts dd a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Adjust 40rem (640px) to change when cards and their details stack. */
+@media (max-width: 40rem) {
+  .contacts .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
+  .contacts article { display: block; grid-row: auto; padding: clamp(1rem, 6vw, 1.5rem); }
+  .contacts dl { grid-row: auto; grid-template: none / minmax(0, 1fr); gap: .15rem; }
+  .contacts dt:not(:first-child) { margin-top: .55rem; }
+  .contacts a[href^="mailto:"] { font-size: clamp(.91rem, 3.9vw, 1rem); }
+}
+.site-header {
+  position: sticky; top: 0; z-index: 10; padding-block: .65rem;
+  background: #faf9f2; border-bottom: 1px solid #bc975a;
+}
+.site-header nav { gap: 0; padding: .15rem; border-radius: 1.5rem; background: #eef1e8; }
+.site-header nav a { padding: .55rem .8rem; border-radius: 1.4rem; }
+.site-header nav a:hover, .site-header nav a:focus-visible { background: #183d31; color: #faf9f2; text-decoration: none; }
+html { scroll-padding-top: 6rem; }
+@media (max-width: 46rem) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: .4rem; }
+  .site-header nav { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+  .site-header nav a { flex: none; padding: .6rem .55rem; }
+  html { scroll-padding-top: 8rem; }
+}
+.awards-grid:not(.is-scrolling) figure { flex: 1 1 0; }
+.awards-grid:not(.is-scrolling) [aria-hidden="true"] { display: none; }
+
+.social-footer { margin-top: 2rem; border-top: 1px solid #a4b1a3; padding-top: 1.25rem; }
+.social-footer h2 { font-size: 1.5rem; margin-bottom: .4rem; }
+.social-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; padding: 0; margin: 0; }
+.social-footer a { display: inline-flex; min-height: 44px; align-items: center; }
