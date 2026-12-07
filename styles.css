@@ -367,3 +367,12 @@ html { scroll-padding-top: 6rem; }
 @media(min-width:737px) and (max-width:1150px) {
   html { scroll-padding-top: 10rem; }
 }
+
+/* Center titles within each section or card on every screen size. */
+main h1, main h2, main h3, footer h2 {
+  text-align: center;
+  margin-inline: auto;
+}
+.gallery-intro { margin-inline: auto; }
+.awards > h2 { grid-column: 1 / -1; width: 100%; }
+.awards > .award-controls { grid-column: 1 / -1; justify-content: center; }
