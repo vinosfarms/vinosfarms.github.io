@@ -16,13 +16,14 @@
 </script>
 <meta name="description" content="Explore Vinos Farms, a poultry and egg farm in Ghana. See our flock, meet CEO Madam Oforiwaah Adwoa Amanfo, and find the farm on Google Maps.">
 <link rel="canonical" href="https://vinosfarms.github.io/">
-<link rel="stylesheet" href="styles.css?v=farm-navigation-2">
+<link rel="stylesheet" href="styles.css?v=farm-gallery-3">
 </head>
 <body>
 <header class="site-header">
 <a class="brand" href="#">Vinos Farms</a>
 <nav aria-label="Main navigation">
 <a href="#farm">Our farm</a>
+<a href="#vegetables">Vegetables</a>
 <a href="#ceo">Leadership</a>
 <a href="#awards">Awards</a>
 <a href="#contact">Contact</a>
@@ -32,9 +33,9 @@
 <main>
 <section class="hero">
 <div class="intro">
-<p class="eyebrow">Poultry &amp; eggs · Ghana</p>
+<p class="eyebrow">Poultry, vegetables &amp; eggs · Ghana</p>
 <h1>Vinos <em>Farms</em></h1>
-<p>Take a look inside our poultry houses and meet our flock.</p>
+<p>From our vegetable fields to our poultry houses, discover everyday life at Vinos Farms.</p>
 <a class="button" href="#farm">Explore the farm</a>
 </div>
 <img src="images/poultry-house.jpg" alt="View down the length of a Vinos Farms poultry house under a cloudy sky">
@@ -52,6 +53,22 @@
 </figure>
 </div>
 </section>
+<section id="vegetables" class="vegetable-gallery" aria-labelledby="vegetable-heading">
+  <div class="gallery-intro"><p class="eyebrow">From the farm</p>
+  <h2 id="vegetable-heading">Rooted in the land.</h2>
+  <p>A look back at vegetable growing at Vinos Farms, from walking the rows to tending each plant.</p></div>
+  <div class="vegetable-photos">
+    <figure><img src="images/vegetable-fields.webp" width="1050" height="1400" loading="lazy" alt="Madam Amanfo among rows of vegetables at Vinos Farms"><figcaption>Among the vegetable rows</figcaption></figure>
+    <figure><img src="images/vegetable-care.webp" width="1050" height="1400" loading="lazy" alt="Madam Amanfo tending a vegetable plant in a mulched field"><figcaption>Care, one plant at a time</figcaption></figure>
+  </div>
+  <p class="photo-note">From our farm archives. Gallery photographs enhanced with AI.</p>
+</section>
+<section class="farm-story" aria-labelledby="care-heading">
+  <img src="images/poultry-care.webp" width="1050" height="1400" loading="lazy" alt="Daily work inside the Vinos Farms poultry house">
+  <div><p class="eyebrow">Life on the farm</p><h2 id="care-heading">Hands-on, every day.</h2>
+  <p>Vegetable production and poultry farming are part of our everyday work. These moments from the farm reflect Madam Amanfo’s passion for agriculture.</p>
+  <a class="button" href="#contact">Contact the farm</a></div>
+</section>
 <section id="ceo" class="leadership">
   <img loading="lazy" src="images/ceo.webp" alt="Madam Oforiwaah Adwoa Amanfo in a yellow dress">
   <div><p class="eyebrow">A note from the CEO</p>
@@ -68,6 +85,10 @@
     <button type="button" id="next-award" aria-label="Next award">›</button>
   </div>
   <div class="awards-grid" tabindex="0" role="region" aria-label="Farm recognition photos">
+    <figure>
+      <a href="images/district-award-2021.webp"><img loading="lazy" src="images/district-award-2021.webp" alt="Madam Amanfo receiving the 2021 District Best Female Farmer award"></a>
+      <figcaption><strong>2021 District Best Female Farmer</strong><p>Madam Oforiwaah Adwoa Amanfo receiving the District Best Female Farmer award in 2021.</p></figcaption>
+    </figure>
     <figure>
       <a href="images/national-honours.webp"><img loading="lazy" src="images/national-honours.webp" alt="Madam Amanfo holding the green National Farmers’ Day Honours folder."></a>
       <figcaption><strong>National Farmers’ Day honours</strong><p>Madam Amanfo holds her honours folder from Ghana’s Ministry of Food and Agriculture.</p></figcaption>
@@ -124,6 +145,6 @@
   </ul>
 </section>
 </footer>
-<script src="awards.js?v=two-awards" defer></script>
+<script src="awards.js?v=farm-gallery-3" defer></script>
 </body>
 </html>

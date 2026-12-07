@@ -18,7 +18,7 @@ for (const card of cards) {
   track.append(copy);
 }
 function measure() {
-  const scrollable = track.clientWidth < 684;
+  const scrollable = track.clientWidth < cards.length * 330 + (cards.length - 1) * 20;
   track.classList.toggle('is-scrolling', scrollable);
   document.querySelector('.award-controls').hidden = !scrollable;
   cycle = scrollable ? track.children[cards.length].offsetLeft - cards[0].offsetLeft : 0;
@@ -53,6 +53,7 @@ window.addEventListener('pointercancel', release);
 track.addEventListener('wheel', () => { manualUntil = performance.now() + 1200; }, { passive: true });
 function step(direction) {
   measure();
+  if (!cycle) return;
   const width = cards[1].offsetLeft - cards[0].offsetLeft;
   const start = track.scrollLeft % cycle;
   track.scrollLeft = direction < 0 && start < width ? start + cycle : start;

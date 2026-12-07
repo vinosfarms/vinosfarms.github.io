@@ -348,3 +348,22 @@ html { scroll-padding-top: 6rem; }
 .social-footer h2 { font-size: 1.5rem; margin-bottom: .4rem; }
 .social-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; padding: 0; margin: 0; }
 .social-footer a { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Archive gallery keeps the full portrait photographs visible. */
+.vegetable-gallery { margin: 1rem 0 4rem; padding: clamp(24px,4vw,48px); background: #eef1e8; border-radius: 24px; }
+.gallery-intro { max-width: 42rem; margin-bottom: 2rem; }
+.gallery-intro h2, .farm-story h2 { font-size: clamp(2.3rem,4.6vw,4rem); letter-spacing: -.035em; }
+.vegetable-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.vegetable-photos img { aspect-ratio: 3/4; height: auto; object-fit: contain; border-radius: 14px; filter: none; }
+.vegetable-photos figcaption { font-family: Georgia,serif; font-size: 1.2rem; }
+.photo-note { font-size: .8rem; opacity: .75; margin-top: 1.4rem; }
+.farm-story { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: clamp(24px,5vw,64px); margin-bottom: 4rem; }
+.farm-story img { height: auto; max-height: 540px; object-fit: contain; filter: none; border-radius: 16px; }
+.farm-story p { max-width: 40ch; }
+@media(max-width:640px) {
+  .vegetable-photos, .farm-story { grid-template-columns: minmax(0,1fr); }
+  .vegetable-gallery { padding: 20px; }
+}
+@media(min-width:737px) and (max-width:1150px) {
+  html { scroll-padding-top: 10rem; }
+}
