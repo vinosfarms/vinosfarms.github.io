@@ -1,7 +1,6 @@
 const track = document.querySelector('.awards-grid');
 const cards = Array.from(track.children);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const toggle = document.querySelector('#toggle-awards');
 let playing = !reduced.matches;
 let touching = false;
 let cycle = 0;
@@ -19,13 +18,16 @@ for (const card of cards) {
   track.append(copy);
 }
 function measure() {
-  cycle = track.children[cards.length].offsetLeft - cards[0].offsetLeft;
+  const scrollable = track.clientWidth < 684;
+  track.classList.toggle('is-scrolling', scrollable);
+  document.querySelector('.award-controls').hidden = !scrollable;
+  cycle = scrollable ? track.children[cards.length].offsetLeft - cards[0].offsetLeft : 0;
 }
 new ResizeObserver(measure).observe(track);
 function tick(time) {
   frame = 0;
   if (!playing || !visible || document.hidden) return;
-  if (!touching && !track.matches(':focus-within') && time >= manualUntil && cycle) {
+  if (!touching && !track.matches(':hover, :focus-within') && time >= manualUntil && cycle) {
     if (Math.abs(position - track.scrollLeft) > 1) position = track.scrollLeft;
     position = (position + Math.min(time - last, 50) * .032) % cycle;
     track.scrollLeft = position;
@@ -36,8 +38,6 @@ function tick(time) {
 function sync() {
   cancelAnimationFrame(frame);
   last = performance.now();
-  toggle.textContent = playing ? 'Pause' : 'Play';
-  toggle.setAttribute('aria-label', toggle.textContent + ' automatic scrolling');
   if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
 }
 new IntersectionObserver(([entry]) => {
@@ -46,7 +46,6 @@ new IntersectionObserver(([entry]) => {
 }).observe(track);
 document.addEventListener('visibilitychange', sync);
 reduced.addEventListener('change', () => { playing = !reduced.matches; sync(); });
-toggle.onclick = () => { playing = !playing; sync(); };
 track.addEventListener('pointerdown', () => { touching = true; });
 function release() { touching = false; }
 window.addEventListener('pointerup', release);
@@ -62,6 +61,5 @@ function step(direction) {
 }
 document.querySelector('#previous-award').onclick = () => step(-1);
 document.querySelector('#next-award').onclick = () => step(1);
-document.querySelector('.award-controls').hidden = false;
 measure();
 sync();
