@@ -376,3 +376,24 @@ main h1, main h2, main h3, footer h2 {
 .gallery-intro { margin-inline: auto; }
 .awards > h2 { grid-column: 1 / -1; width: 100%; }
 .awards > .award-controls { grid-column: 1 / -1; justify-content: center; }
+
+/* Native anchor travel and a measured sticky-header clearance. */
+html { scroll-padding-top: var(--menu-offset, 8rem); }
+.site-header.is-scrolled { box-shadow: 0 6px 24px #183d3114; }
+.site-header nav a { position: relative; }
+.site-header nav a[aria-current="location"] { background: #183d31; color: #faf9f2; }
+.site-header nav a::after {
+  content: ""; position: absolute; bottom: .25rem; left: 30%; right: 30%;
+  height: 2px; background: #bc975a; transform: scaleX(0); transform-origin: center;
+}
+.site-header nav a[aria-current="location"]::after,
+.site-header nav a:hover::after { transform: scaleX(1); }
+.site-header nav a:focus-visible { outline: 2px solid #bc975a; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .site-header nav a { transition: background-color 240ms ease, color 240ms ease; }
+  .site-header nav a::after { transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
