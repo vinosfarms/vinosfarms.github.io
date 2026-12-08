@@ -409,3 +409,37 @@ html { scroll-padding-top: var(--menu-offset, 8rem); }
 .social-footer svg { width: 20px; height: 20px; fill: currentColor; }
 .social-footer a:hover { background: #183d31; color: #f5d383; }
 .social-footer a:focus-visible { outline: 2px solid #bc975a; outline-offset: 3px; }
+
+/* Mobile disclosure menu. Links remain visible if JavaScript is unavailable. */
+.menu-toggle { display: none; }
+@media (max-width: 46rem) {
+  .site-header { flex-direction: row; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .site-header .brand { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .menu-ready .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    min-height: 44px; padding: .4rem .7rem; border: 1px solid #bc975a;
+    border-radius: 24px; color: #183d31; background: #eef1e8; font: inherit; font-size: .9rem;
+  }
+  .menu-toggle:focus-visible { outline: 2px solid #bc975a; outline-offset: 3px; }
+  .menu-symbol { width: 1.1rem; font-size: 1.2rem; line-height: 1; }
+  .site-header nav { width: 100%; flex-wrap: wrap; }
+  .menu-ready nav {
+    display: none; position: absolute; top: 100%; left: 20px; right: 20px; width: auto;
+    padding: .5rem; border: 1px solid #dce2d8; border-radius: 16px;
+    background: #faf9f2; box-shadow: 0 12px 28px #183d3120;
+    max-height: 65vh; overflow: auto;
+  }
+  .menu-ready.menu-open nav { display: flex; flex-direction: column; align-items: stretch; }
+  .menu-ready nav a { min-height: 44px; padding: .6rem 1rem; }
+  .hero { grid-template-columns: minmax(0,1fr); border-radius: 20px 20px 36px 20px; }
+  .hero .intro { padding: 2rem clamp(20px, 6vw, 36px); text-align: center; min-width: 0; }
+  .hero h1 { font-size: clamp(3rem, 14vw, 5rem); line-height: .98; margin-bottom: 1rem; }
+  .hero .intro p { margin-inline: auto; font-size: 1rem; line-height: 1.55; max-width: 32ch; }
+  .hero .intro .eyebrow { font-size: .7rem; letter-spacing: .1em; margin-bottom: 1.1rem; text-wrap: balance; }
+  .hero .button { min-height: 44px; margin-top: .5rem; }
+  .hero > img { min-height: 0; height: clamp(190px, 55vw, 330px); object-fit: cover; }
+}
+@media (max-width: 46rem) and (prefers-reduced-motion: no-preference) {
+  .menu-ready.menu-open nav { animation: menu-reveal 240ms cubic-bezier(.22,1,.36,1); }
+  @keyframes menu-reveal { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+}

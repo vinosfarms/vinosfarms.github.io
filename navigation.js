@@ -14,6 +14,32 @@
   }
   new ResizeObserver(measureHeader).observe(header);
   measureHeader();
+  const toggle = header.querySelector('.menu-toggle');
+  const mobile = matchMedia('(max-width: 46rem)');
+  function setMenu(open, returnFocus = false) {
+    toggle.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+    toggle.querySelector('.menu-symbol').textContent = open ? '×' : '☰';
+    if (returnFocus) toggle.focus();
+  }
+  toggle.hidden = false;
+  header.classList.add('menu-ready');
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) setMenu(false, true);
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  header.addEventListener('focusout', event => {
+    if (!header.contains(event.relatedTarget)) setMenu(false);
+  });
+  mobile.addEventListener('change', () => {
+    if (mobile.matches && menu.contains(document.activeElement)) toggle.focus();
+    if (!mobile.matches && document.activeElement === toggle) links[0].focus();
+    setMenu(false);
+    measureHeader();
+  });
 
   function updateActive() {
     frame = 0;
@@ -72,7 +98,13 @@
       arrive(pending);
       pending = null;
     }
-    link.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: motion.matches ? 'instant' : 'smooth' });
+    if (mobile.matches) {
+      const target = document.getElementById(link.hash.slice(1));
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+      setMenu(false);
+    }
   });
   motion.addEventListener('change', () => {
     animations.forEach(animation => animation.cancel());
