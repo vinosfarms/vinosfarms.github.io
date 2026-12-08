@@ -397,3 +397,15 @@ html { scroll-padding-top: var(--menu-offset, 8rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Compact sharing icons retain comfortable keyboard and touch targets. */
+.social-footer { padding-top: 1rem; }
+.social-footer h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+.social-footer ul { justify-content: center; gap: .35rem; }
+.social-footer a {
+  width: 44px; height: 44px; justify-content: center;
+  border-radius: 50%; background: #eef1e8; text-decoration: none;
+}
+.social-footer svg { width: 20px; height: 20px; fill: currentColor; }
+.social-footer a:hover { background: #183d31; color: #f5d383; }
+.social-footer a:focus-visible { outline: 2px solid #bc975a; outline-offset: 3px; }
