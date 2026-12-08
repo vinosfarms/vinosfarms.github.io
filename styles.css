@@ -443,3 +443,60 @@ html { scroll-padding-top: var(--menu-offset, 8rem); }
   .menu-ready.menu-open nav { animation: menu-reveal 240ms cubic-bezier(.22,1,.36,1); }
   @keyframes menu-reveal { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+/* Mobile reading rhythm. Keep this breakpoint aligned with the menu. */
+@media (max-width: 46rem) {
+  body { font-size: 1rem; line-height: 1.65; }
+  main, footer { padding-inline: clamp(1rem, 4.5vw, 2rem); }
+  main section, main section > div, main figure { min-width: 0; }
+  main h2, .gallery h2, .gallery-intro h2, .farm-story h2,
+  .leadership h2, .awards h2, .contacts h2, footer > h2 {
+    font-size: clamp(1.85rem, 7.5vw, 2.6rem);
+    line-height: 1.15; letter-spacing: -.025em;
+    text-align: center; text-wrap: balance;
+    overflow-wrap: anywhere; margin-bottom: 1.25rem;
+  }
+  main p, main figcaption, footer p { overflow-wrap: anywhere; }
+  .eyebrow { font-size: .75rem; line-height: 1.5; letter-spacing: .09em; text-wrap: balance; }
+  .gallery, .contacts { padding-block: 2rem; }
+  .gallery-intro { margin-bottom: 1.5rem; }
+  .gallery-intro .eyebrow, .farm-story .eyebrow, .leadership .eyebrow { text-align: center; }
+  .gallery-intro > p:not(.eyebrow), .farm-story p:not(.eyebrow) {
+    max-width: 38ch; margin-inline: auto; text-align: left; line-height: 1.7;
+  }
+  .photos { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .photos figcaption, .vegetable-photos figcaption {
+    font-size: .95rem; line-height: 1.5; text-align: center; padding-top: .65rem; margin: 0;
+  }
+  .vegetable-gallery { padding: clamp(1rem, 4vw, 1.5rem); margin-bottom: 2.5rem; }
+  .vegetable-photos { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .photo-note { text-align: center; font-size: .8rem; }
+  .farm-story { grid-template-columns: minmax(0,1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+  .farm-story > div { text-align: center; }
+  .leadership { grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding: 1.5rem; margin-bottom: 2.5rem; }
+  .leadership > img { max-width: 140px; margin-inline: auto; }
+  .leadership > div { min-width: 0; text-align: center; }
+  .leadership .ceo-note { text-align: left; line-height: 1.75; max-width: 38ch; margin: 1.25rem auto; }
+  .leadership a { line-height: 1.5; padding-block: .5rem; }
+  .awards { margin-block: 2.5rem; }
+  .award-controls { justify-content: center; }
+  .awards-grid { --card-width: min(88%, 330px); }
+  .awards-grid figcaption { padding: 1rem; text-align: left; }
+  .awards-grid figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; text-wrap: balance; }
+  .awards-grid figcaption p { font-size: .95rem; line-height: 1.65; }
+  .contacts { margin-block: 1rem; }
+  .contacts .contact-grid { grid-template-columns: minmax(0,1fr); gap: 1.125rem; }
+  .contacts article { display: block; grid-row: auto; padding: clamp(1rem, 5vw, 1.5rem); }
+  .contacts .eyebrow { text-align: center; }
+  .contacts h3 { font-size: clamp(1.4rem, 6vw, 1.75rem); line-height: 1.25; margin-block: .5rem 1.25rem; text-wrap: balance; }
+  .contacts dl { grid-row: auto; grid-template: none / minmax(0,1fr); gap: .15rem; text-align: left; }
+  .contacts dt { font-size: .875rem; }
+  .contacts dt:not(:first-child) { margin-top: .65rem; }
+  .contacts a[href^="mailto:"] { font-size: clamp(.9rem, 3.8vw, 1rem); }
+  footer { padding-block: 2rem; text-align: center; }
+  footer > p { margin: .75rem 0; font-size: .95rem; }
+  footer > p strong { display: block; }
+  footer > p > a { display: inline-flex; min-height: 44px; align-items: center; }
+  footer iframe { height: 280px; border-radius: 12px; }
+  .social-footer h2 { font-size: 1.15rem; line-height: 1.3; }
+}
