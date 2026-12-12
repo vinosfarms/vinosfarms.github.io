@@ -29,7 +29,7 @@
     if (event.key === 'Escape' && header.classList.contains('menu-open')) setMenu(false, true);
   });
   document.addEventListener('click', event => {
-    if (!header.contains(event.target)) setMenu(false);
+    if (!header.contains(event.target) || event.target.closest('.brand')) setMenu(false);
   });
   header.addEventListener('focusout', event => {
     if (!header.contains(event.relatedTarget)) setMenu(false);

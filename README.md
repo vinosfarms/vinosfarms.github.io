@@ -1,13 +1,13 @@
 # Vinos Farms
 
-Open index.html in a browser to preview the website. No installation or build is required.
+Serve the repository root on GitHub Pages from main. No build or server is required.
+For local testing run `python3 -m http.server 8000` and open http://localhost:8000/.
 
-| To change | Edit |
-| --- | --- |
-| Page text, CEO profile, captions or location | index.html |
-| Colours, type and layout | styles.css |
-| Farm photographs | images/ (keep filenames or update the image paths in index.html) |
-
-Use the comment below the CEO section to add dated achievements when confirmed. The map searches for the farm’s Plus Code using Ejisu, Ghana as its locality.
-
-For GitHub Pages, choose Settings → Pages → Deploy from a branch → main → / (root).
+- Edit the page, farm contacts, structured data and award captions in index.html.
+- The inquiry form takes its destination from the Farm Office email link in #inquiry.
+  Keep the footer, contact cards and structured data in sync when changing it.
+- inquiry.js validates fields and prepares a draft in the visitor’s email application.
+  The visitor must send the email. The website stores no orders or payment details.
+- awards.js controls the slideshow and dialog. navigation.js controls the mobile menu.
+- styles.css contains the desktop and responsive styles.
+- If the domain changes, update canonical, sharing, metadata, robots.txt and sitemap.xml.

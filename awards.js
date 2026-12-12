@@ -1,66 +1,86 @@
-const track = document.querySelector('.awards-grid');
-const cards = Array.from(track.children);
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let playing = !reduced.matches;
-let touching = false;
-let cycle = 0;
-let position = 0;
-let last = 0;
-let frame = 0;
-let visible = false;
-let manualUntil = 0;
+(() => {
+  const track = document.getElementById('award-track');
+  const cards = [...track.children];
+  const region = document.getElementById('awards');
+  const toggle = document.getElementById('toggle-awards');
+  const previous = document.getElementById('previous-award');
+  const next = document.getElementById('next-award');
+  const dialog = document.getElementById('award-view');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches;
+  let visible = false;
+  let timer;
+  let selected = 0;
 
-// A matching second row lets the first photo follow the last without a rewind.
-for (const card of cards) {
-  const copy = card.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  copy.querySelector('a').tabIndex = -1;
-  track.append(copy);
-}
-function measure() {
-  const scrollable = track.clientWidth < cards.length * 330 + (cards.length - 1) * 20;
-  track.classList.toggle('is-scrolling', scrollable);
-  document.querySelector('.award-controls').hidden = !scrollable;
-  cycle = scrollable ? track.children[cards.length].offsetLeft - cards[0].offsetLeft : 0;
-}
-new ResizeObserver(measure).observe(track);
-function tick(time) {
-  frame = 0;
-  if (!playing || !visible || document.hidden) return;
-  if (!touching && !track.matches(':hover, :focus-within') && time >= manualUntil && cycle) {
-    if (Math.abs(position - track.scrollLeft) > 1) position = track.scrollLeft;
-    position = (position + Math.min(time - last, 50) * .032) % cycle;
-    track.scrollLeft = position;
+  function schedule() {
+    clearTimeout(timer);
+    const fits = track.scrollWidth <= track.clientWidth + 1;
+    for (const button of [previous, next, toggle]) button.disabled = fits;
+    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', toggle.textContent + ' slideshow');
+    if (fits || paused || dialog.open || !visible || document.hidden ||
+        track.matches(':focus-within') || (matchMedia('(hover: hover)').matches && track.matches(':hover'))) return;
+    timer = setTimeout(() => move(1), 5500);
   }
-  last = time;
-  frame = requestAnimationFrame(tick);
-}
-function sync() {
-  cancelAnimationFrame(frame);
-  last = performance.now();
-  if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
-}
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  sync();
-}).observe(track);
-document.addEventListener('visibilitychange', sync);
-reduced.addEventListener('change', () => { playing = !reduced.matches; sync(); });
-track.addEventListener('pointerdown', () => { touching = true; });
-function release() { touching = false; }
-window.addEventListener('pointerup', release);
-window.addEventListener('pointercancel', release);
-track.addEventListener('wheel', () => { manualUntil = performance.now() + 1200; }, { passive: true });
-function step(direction) {
-  measure();
-  if (!cycle) return;
-  const width = cards[1].offsetLeft - cards[0].offsetLeft;
-  const start = track.scrollLeft % cycle;
-  track.scrollLeft = direction < 0 && start < width ? start + cycle : start;
-  track.scrollBy({ left: direction * width, behavior: reduced.matches ? 'instant' : 'smooth' });
-  manualUntil = performance.now() + 1500;
-}
-document.querySelector('#previous-award').onclick = () => step(-1);
-document.querySelector('#next-award').onclick = () => step(1);
-measure();
-sync();
+  function move(direction) {
+    const stride = cards[1].offsetLeft - cards[0].offsetLeft;
+    const end = track.scrollWidth - track.clientWidth;
+    let left = track.scrollLeft + direction * stride;
+    if (direction > 0 && track.scrollLeft >= end - 1) left = 0;
+    if (direction < 0 && track.scrollLeft <= 1) left = end;
+    track.scrollTo({left, behavior: reduced.matches ? 'instant' : 'smooth'});
+    schedule();
+  }
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  toggle.onclick = () => {
+    paused = !paused;
+    schedule();
+  };
+  function show(index) {
+    selected = (index + cards.length) % cards.length;
+    const card = cards[selected];
+    const photo = card.querySelector('img');
+    const large = dialog.querySelector('img');
+    large.src = photo.src;
+    large.alt = photo.alt;
+    dialog.querySelector('h2').textContent = card.querySelector('strong').textContent;
+    dialog.querySelector('#award-description').textContent = card.querySelector('p').textContent;
+    if (!dialog.open) dialog.showModal();
+    schedule();
+  }
+  cards.forEach((card, index) => {
+    card.addEventListener('click', () => {
+      card.querySelector('button').focus({preventScroll:true});
+      show(index);
+    });
+  });
+  dialog.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button?.dataset.step) show(selected + Number(button.dataset.step));
+    else if (button || event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', schedule);
+  for (const surface of [region, dialog]) {
+    surface.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowLeft' ? -1 : 1;
+      if (dialog.open) show(selected + direction);
+      else move(direction);
+    });
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(track);
+  new ResizeObserver(schedule).observe(track);
+  reduced.addEventListener('change', () => { paused = reduced.matches; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  region.addEventListener('focusin', schedule);
+  region.addEventListener('focusout', () => requestAnimationFrame(schedule));
+  track.addEventListener('mouseenter', schedule);
+  track.addEventListener('mouseleave', schedule);
+  track.addEventListener('scroll', schedule, {passive:true});
+  schedule();
+})();
