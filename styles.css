@@ -4,7 +4,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--green);font:1.05rem/1.55 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere}
 main,.site-header,footer{width:min(91%,73rem);margin:auto}
-main>section+section,footer{margin-top:clamp(3rem,6vw,5rem)}
+main>section~section,footer{margin-top:clamp(3rem,6vw,5rem)}
 :target,:focus{scroll-margin-top:var(--menu-offset);scroll-margin-bottom:5rem}
 h1,h2,h3{font:normal clamp(2rem,4vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:0 0 1.5rem;text-align:center}
 h3{font-size:1.65rem;margin-bottom:.6rem}
