@@ -1,4 +1,5 @@
-(() => {
+document.documentElement.classList.add("js");
+document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('nav');
   const links = [...menu.querySelectorAll('a[href^="#"]')];
@@ -15,7 +16,7 @@
   new ResizeObserver(measureHeader).observe(header);
   measureHeader();
   const toggle = header.querySelector('.menu-toggle');
-  const mobile = matchMedia('(max-width: 46rem)');
+  const mobile = matchMedia('(max-width: 64rem)');
   function setMenu(open, returnFocus = false) {
     toggle.setAttribute('aria-expanded', String(open));
     header.classList.toggle('menu-open', open);
@@ -32,7 +33,7 @@
     if (!header.contains(event.target) || event.target.closest('.brand')) setMenu(false);
   });
   header.addEventListener('focusout', event => {
-    if (!header.contains(event.relatedTarget)) setMenu(false);
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
   });
   mobile.addEventListener('change', () => {
     if (mobile.matches && menu.contains(document.activeElement)) toggle.focus();
@@ -110,4 +111,4 @@
     animations.forEach(animation => animation.cancel());
     pending = null;
   });
-})();
+});

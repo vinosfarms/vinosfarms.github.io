@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183d31">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://maps.google.com https://www.google.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color"  content="#183d31">
 <title>Vinos Farms | Poultry, Vegetables &amp; Eggs in Ghana</title>
 <meta name="description" content="Visit Vinos Farms in Ghana. See our poultry houses and vegetable fields, ask about fresh eggs and birds, or arrange bulk supply with our farm office.">
+<link rel="preload" as="image" imagesrcset="images/poultry-house-480.webp 480w, images/poultry-house-640.webp 640w" imagesizes="(max-width: 46rem) 92vw, (max-width: 80rem) 46vw, 600px" fetchpriority="high">
 <link rel="canonical" href="https://vinosfarms.github.io/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
@@ -42,6 +45,9 @@
         {"@type":"PropertyValue","propertyID":"GhanaPost GPS","value":"AE-0819-0662"},
         {"@type":"PropertyValue","propertyID":"Plus Code","value":"QHP9+QXP"}
       ],
+      "openingHours":"Mo-Sa 07:00-20:00",
+      "contactPoint":{"@type":"ContactPoint","contactType":"Sales","telephone":"+233244055407","email":"elvisfrimpong293@gmail.com"},
+      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Farm products","url":"https://vinosfarms.github.io/#products","itemListElement":["Fresh eggs","Poultry birds","Vegetables","Bulk supply"]},
       "employee":[
         {"@type":"Person","name":"Oforiwaah Adwoa Amanfo","jobTitle":"Chief Executive Officer","telephone":"+233244055407","email":"vinoliavandavis@gmail.com"},
         {"@type":"Person","name":"Elvis Frimpong","jobTitle":"Assistant to the CEO","telephone":"+233553166694","email":"elvisfrimpong293@gmail.com"}
@@ -50,14 +56,17 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=inquiries-2">
+<link rel="stylesheet" href="styles.css?v=farm-3">
+<script src="navigation.js?v=4" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="#top">Vinos Farms</a>
+<a class="chat" href="https://wa.me/233244055407?text=Hello%20Vinos%20Farms%2C%20what%20is%20available%20this%20week%3F" aria-label="Contact Vinos Farms on WhatsApp"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden><span class="menu-symbol" aria-hidden="true">☰</span> <span>Menu</span></button>
 <nav id="main-menu" aria-label="Main navigation">
+<a href="#products">Products</a>
 <a href="#farm">Our farm</a>
 <a href="#vegetables">Vegetables</a>
 <a href="#ceo">Leadership</a>
@@ -70,23 +79,56 @@
 <main id="main" tabindex="-1">
 <section class="hero">
 <div class="intro">
-<p class="eyebrow">Poultry, vegetables &amp; eggs · Ghana</p>
+<p class="eyebrow">Poultry &amp; eggs · Ghana</p>
 <h1>Vinos <em>Farms</em></h1>
-<p>From our vegetable fields to our poultry houses, discover everyday life at Vinos Farms.</p>
-<a class="button" href="#farm">Explore the farm</a>
+<p>Fresh eggs, poultry and vegetables from our farm in Ghana. Ask us about pickup or delivery for your home or business.</p>
+<a class="button" href="#products">View products</a>
 <a class="order-link" href="#inquiry">Ask about an order</a>
 </div>
-<img width="640" height="480" fetchpriority="high" src="images/poultry-house.jpg" alt="View down the length of a Vinos Farms poultry house under a cloudy sky">
+<img srcset="images/poultry-house-480.webp 480w, images/poultry-house-640.webp 640w" sizes="(max-width: 46rem) 92vw, (max-width: 80rem) 46vw, 600px" width="640" height="480" fetchpriority="high" src="images/poultry-house.jpg" alt="View down the length of a Vinos Farms poultry house under a cloudy sky">
+</section>
+<section id="products" aria-labelledby="product-heading">
+  <p class="eyebrow">Retail &amp; wholesale</p>
+  <h2 id="product-heading">Our products</h2>
+  <div class="filters" role="group" aria-label="Filter products" hidden>
+    <button aria-pressed="true">All</button><button aria-pressed="false">Poultry &amp; eggs</button><button aria-pressed="false">Vegetables</button><button aria-pressed="false">Wholesale</button>
+  </div>
+  <div class="products">
+    <article data-group="1">
+      <img src="images/feeders-480.webp" width="480" height="360" alt="Hens and red feeders in our poultry house" loading="lazy">
+      <h3>Fresh eggs</h3><p>Order by the crate. Ask about current prices and the next available pickup.</p>
+      <div><a href="#inquiry" data-product="0" aria-label="Enquire about fresh eggs">Enquire</a>
+      <a href="https://wa.me/233244055407?text=Hello%20Vinos%20Farms%2C%20I%20would%20like%20to%20ask%20about%20fresh%20eggs.%20Please%20confirm%20prices%20and%20availability." aria-label="WhatsApp about fresh eggs">WhatsApp</a></div>
+    </article>
+    <article data-group="1">
+      <img src="images/farm-flock-480.webp" width="480" height="360" alt="Our flock inside the poultry house" loading="lazy">
+      <h3>Poultry birds</h3><p>Tell us how many birds you need and when you would like to collect them.</p>
+      <div><a href="#inquiry" data-product="1" aria-label="Enquire about poultry birds">Enquire</a>
+      <a href="https://wa.me/233244055407?text=Hello%20Vinos%20Farms%2C%20I%20would%20like%20to%20ask%20about%20poultry%20birds.%20Please%20confirm%20prices%20and%20availability." aria-label="WhatsApp about poultry birds">WhatsApp</a></div>
+    </article>
+    <article data-group="2">
+      <img src="images/vegetable-care-original-480.webp" width="480" height="640" alt="Tending young vegetable plants at Vinos Farms" loading="lazy">
+      <h3>Vegetables</h3><p>Ask what’s ready to harvest and request a price per kilogram.</p>
+      <div><a href="#inquiry" data-product="2" aria-label="Enquire about vegetables">Enquire</a>
+      <a href="https://wa.me/233244055407?text=Hello%20Vinos%20Farms%2C%20I%20would%20like%20to%20ask%20about%20vegetables.%20Please%20confirm%20prices%20and%20availability." aria-label="WhatsApp about vegetables">WhatsApp</a></div>
+    </article>
+    <article data-group="3">
+      <img src="images/poultry-house-480.webp" width="480" height="360" alt="Exterior of a Vinos Farms poultry house" loading="lazy">
+      <h3>Bulk supply</h3><p>Planning regular orders? Share your product, quantity and schedule for a quote.</p>
+      <div><a href="#inquiry" data-product="3" aria-label="Enquire about bulk supply">Enquire</a>
+      <a href="https://wa.me/233244055407?text=Hello%20Vinos%20Farms%2C%20I%20would%20like%20to%20ask%20about%20bulk%20supply.%20Please%20confirm%20prices%20and%20availability." aria-label="WhatsApp about bulk supply">WhatsApp</a></div>
+    </article>
+  </div>
 </section>
 <section class="gallery" id="farm">
 <h2>Inside the poultry houses</h2>
 <div class="photos">
 <figure>
-<img width="640" height="480" loading="lazy" src="images/farm-flock.jpg" alt="A view of the flock at Vinos Farms.">
+<img srcset="images/farm-flock-480.webp 480w, images/farm-flock.jpg 640w" sizes="(max-width: 46rem) 92vw, (max-width: 80rem) 46vw, 600px" width="640" height="480" loading="lazy" src="images/farm-flock.jpg" alt="A view of the flock at Vinos Farms.">
 <figcaption>A view of the flock at Vinos Farms.</figcaption>
 </figure>
 <figure>
-<img width="640" height="480" loading="lazy" src="images/feeders.jpg" alt="Feeders inside the poultry house.">
+<img srcset="images/feeders-480.webp 480w, images/feeders.jpg 640w" sizes="(max-width: 46rem) 92vw, (max-width: 80rem) 46vw, 600px" width="640" height="480" loading="lazy" src="images/feeders.jpg" alt="Feeders inside the poultry house.">
 <figcaption>Feeders inside the poultry house.</figcaption>
 </figure>
 </div>
@@ -96,13 +138,13 @@
   <h2 id="vegetable-heading">Rooted in the land.</h2>
   <p>A look back at vegetable growing at Vinos Farms, from walking the rows to tending each plant.</p></div>
   <div class="vegetable-photos">
-    <figure><img src="images/vegetable-fields-original.jpg" width="960" height="1280" loading="lazy" alt="Madam Amanfo among rows of vegetables at Vinos Farms"><figcaption>Among the vegetable rows</figcaption></figure>
-    <figure><img src="images/vegetable-care-original.jpg" width="960" height="1280" loading="lazy" alt="Madam Amanfo tending a vegetable plant in a mulched field"><figcaption>Care, one plant at a time</figcaption></figure>
+    <figure><img srcset="images/vegetable-fields-original-480.webp 480w, images/vegetable-fields-original.jpg 960w" sizes="(max-width: 46rem) 91vw, 430px" src="images/vegetable-fields-original.jpg" width="960" height="1280" loading="lazy" alt="Madam Amanfo among rows of vegetables at Vinos Farms"><figcaption>Among the vegetable rows</figcaption></figure>
+    <figure><img srcset="images/vegetable-care-original-480.webp 480w, images/vegetable-care-original.jpg 960w" sizes="(max-width: 46rem) 91vw, 430px" src="images/vegetable-care-original.jpg" width="960" height="1280" loading="lazy" alt="Madam Amanfo tending a vegetable plant in a mulched field"><figcaption>Care, one plant at a time</figcaption></figure>
   </div>
   <p class="photo-note">From our farm archives. </p>
 </section>
 <section id="daily-work" class="farm-story" aria-labelledby="care-heading">
-  <img src="images/poultry-care.webp" width="1050" height="1400" loading="lazy" alt="Daily work inside the Vinos Farms poultry house">
+  <img srcset="images/poultry-care-480.webp 480w, images/poultry-care.webp 1050w" sizes="(max-width: 46rem) 91vw, 430px" src="images/poultry-care.webp" width="1050" height="1400" loading="lazy" alt="Daily work inside the Vinos Farms poultry house">
   <div><p class="eyebrow">Life on the farm</p><h2 id="care-heading">Hands-on, every day.</h2>
   <p>Vegetable production and poultry farming are part of our everyday work. These moments from the farm reflect Madam Amanfo’s passion for agriculture.</p>
   <a class="button" href="#contact">Contact the farm</a></div>
@@ -139,15 +181,21 @@
   </div>
 </section>
 <dialog id="award-view" aria-labelledby="award-title">
-  <button type="button" class="dismiss" aria-label="Close award" autofocus>×</button>
-  <img width="600" height="720" alt="">
-  <div>
-    <p class="eyebrow">Achievements &amp; awards</p>
-    <h2 id="award-title" aria-live="polite"></h2>
-    <p id="award-description"></p>
-    <button type="button" data-step="-1" aria-label="Previous award">‹</button>
-    <button type="button" data-step="1" aria-label="Next award">›</button>
-    <button type="button" class="back">Back to awards</button>
+  <div class="viewer">
+    <div class="tools">
+      <button data-zoom="-1" aria-label="Zoom out">−</button>
+      <button data-zoom="1" aria-label="Zoom in">+</button>
+      <button class="dismiss" aria-label="Close photo" autofocus>×</button>
+    </div>
+    <div class="stage" tabindex="0" role="group" aria-label="Photo. Swipe to browse or scroll when enlarged."><img width="600" height="720" alt=""></div>
+    <div class="caption" aria-live="polite">
+      <p class="eyebrow"></p><h2 id="award-title"></h2><p id="award-description"></p>
+    </div>
+    <div class="steps">
+      <button data-step="-1" aria-label="Previous photo">‹</button>
+      <button class="back">Back to awards</button>
+      <button data-step="1" aria-label="Next photo">›</button>
+    </div>
   </div>
 </dialog>
 <section id="inquiry" aria-labelledby="inquiry-heading">
@@ -155,10 +203,11 @@
     <p class="eyebrow">Retail &amp; wholesale</p>
     <h2 id="inquiry-heading">Order inquiry</h2>
     <p>Tell us what you need. The farm office will confirm availability, pricing and collection or delivery arrangements.</p>
+    <p>Monday to Saturday · 7 am to 8 pm GMT</p>
     <p>Pickup at <a href="https://www.google.com/maps/search/?api=1&amp;query=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana">AE-0819-0662</a></p>
     <p>Call <a href="tel:+233244055407">+233 24 405 5407</a> or <a href="mailto:elvisfrimpong293@gmail.com">email the farm office</a>.</p>
   </div>
-  <form id="order-form" hidden>
+  <form id="order-form" method="post" hidden>
     <label class="wide">Product
       <select name="product" required>
         <option>Fresh eggs (crates)</option>
@@ -167,7 +216,7 @@
         <option>Bulk supply</option>
       </select>
     </label>
-    <label class="wide">Quantity<input name="quantity" type="number" min="1" step="1" required inputmode="numeric"></label>
+    <label class="wide">Quantity<input name="quantity" type="number" min="1" max="999999" step="1" required inputmode="numeric"></label>
     <label>Your name<input name="customer" autocomplete="name" maxlength="80" required></label>
     <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
     <label class="wide">Collection or delivery
@@ -175,8 +224,9 @@
     </label>
     <label class="wide" hidden>Delivery town or area<input name="area" maxlength="80" disabled></label>
     <label class="wide"><span id="note-label">Additional details (optional)</span><textarea name="notes" rows="2" maxlength="350"></textarea></label>
-    <p class="wide">Review your inquiry in your email app and press Send. No payment is taken here.</p>
-    <button class="button wide" type="submit">Open email inquiry</button>
+    <p class="wide">Choose an app, review your message and press Send. The farm will confirm your order. No payment is taken here.</p>
+    <button class="button" type="submit" value="email">Open email</button>
+    <button class="button" type="submit" value="whatsapp">Open WhatsApp</button>
     <output class="wide" aria-live="polite"></output>
   </form>
 </section>
@@ -207,6 +257,7 @@
 </section>
 <section id="location">
 <h2>Locate Vinos Farms</h2>
+<p><strong>Monday to Saturday</strong> · 7:00 am to 8:00 pm GMT</p>
 <p>GhanaPost digital address <a href="https://www.google.com/maps/search/?api=1&amp;query=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana"><strong>AE-0819-0662</strong></a>
 </p>
 <p>Google Maps Plus Code <a href="https://www.google.com/maps/search/?api=1&amp;query=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana"><strong>QHP9+QXP</strong></a>
@@ -214,18 +265,19 @@
 <p>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana">Open in Google Maps</a>
 </p>
-<iframe title="Vinos Farms location on Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana&amp;z=16&amp;output=embed">
+<iframe title="Vinos Farms location on Google Maps" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://maps.google.com/maps?q=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana&amp;z=16&amp;output=embed">
 </iframe>
 </section>
 </main>
 <footer>
   <div class="footer-grid">
     <div><a class="brand" href="#top">Vinos Farms</a>
-      <p>We raise poultry, produce eggs and grow vegetables in Ghana.</p>
+      <p>We raise poultry, produce eggs and grow vegetables in Ghana.</p><p>Mon to Sat · 7 am to 8 pm GMT</p>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=QHP9%2BQXP%2C%20Ejisu%2C%20Ghana">AE-0819-0662 · Google Maps</a>
     </div>
     <nav aria-label="Footer">
-      <a href="#farm">Our farm</a><a href="#vegetables">Vegetables</a>
+      <a href="#products">Products</a>
+<a href="#farm">Our farm</a><a href="#vegetables">Vegetables</a>
       <a href="#daily-work">Life on the farm</a><a href="#ceo">Leadership</a>
       <a href="#awards">Awards</a><a href="#inquiry">Order inquiry</a>
       <a href="#contact">Contact</a><a href="#location">Location</a>
@@ -249,8 +301,8 @@
 </section>
 <p class="copyright">© <span id="year"></span> Vinos Farms. All rights reserved. <a href="#top">Back to top ↑</a></p>
 </footer>
-<script src="inquiry.js" defer></script>
-<script src="awards.js?v=accessible-1" defer></script>
-<script src="navigation.js?v=3" defer></script>
+
+<script src="inquiry.js?v=4" defer></script>
+<script src="awards.js?v=gallery-2" defer></script>
 </body>
 </html>
